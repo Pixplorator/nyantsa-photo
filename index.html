@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ny Antsa Rakotomalala - Photographe Nature Morte & Publicité</title>
+    <meta name="description" content="Photographe spécialisé en nature morte, parfums et publicité. Studio photo professionnel pour sublimer vos produits.">
+    <style>
+        /* Reset minimal et variables CSS natives */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fff;
+        }
+
+        /* Navigation skip-link pour accessibilité */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 8px 15px;
+            text-decoration: none;
+            z-index: 1000;
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Layout responsive mobile-first */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header épuré */
+        header {
+            background: #fff;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+        }
+
+        /* Navigation accessible */
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            display: block;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            color: #4a4a4a;
+            background: #f5f5f5;
+            border-radius: 0.25rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.025em;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background: #e5e5e5;
+            color: #1a1a1a;
+            outline: 2px solid #1a1a1a;
+            outline-offset: 2px;
+        }
+
+        nav a[aria-current="page"] {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        /* Contenu principal */
+        main {
+            padding: 2rem 0;
+        }
+
+        .section {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* Texte d'accueil */
+        .intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .intro p {
+            margin-bottom: 1rem;
+        }
+
+        /* Texte de section */
+        .section-text {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            padding: 0 1rem;
+        }
+
+        /* Grille d'images responsive */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background: #f8f8f8;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Portrait pour parfums */
+        .portrait-gallery .gallery-item {
+            aspect-ratio: 3/4;
+        }
+
+        /* Section contact accessible */
+        .contact {
+            background: #f9f9f9;
+            border-top: 1px solid #ddd;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .contact-item a {
+            color: #4a4a4a;
+            text-decoration: none;
+            padding: 0.25rem;
+        }
+
+        .contact-item a:hover,
+        .contact-item a:focus {
+            color: #1a1a1a;
+            text-decoration: underline;
+            outline: 2px solid #1a1a1a;
+            outline-offset: 2px;
+        }
+
+        /* Footer minimal */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design - tablette et desktop */
+        @media (min-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+            }
+
+            .gallery {
+                gap: 2rem;
+            }
+
+            main {
+                padding: 3rem 0;
+            }
+        }
+
+        /* Mode sombre natif */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0f0f0f;
+                color: #e5e5e5;
+            }
+
+            header,
+            .contact {
+                background: #1a1a1a;
+                border-color: #404040;
+            }
+
+            nav a {
+                background: #262626;
+                color: #ccc;
+            }
+
+            nav a:hover,
+            nav a:focus {
+                background: #404040;
+                color: #fff;
+                outline-color: #fff;
+            }
+
+            nav a[aria-current="page"] {
+                background: #fff;
+                color: #1a1a1a;
+            }
+
+            .gallery-item {
+                background: #262626;
+                border-color: #404040;
+                color: #ccc;
+            }
+
+            .contact-item a {
+                color: #ccc;
+            }
+
+            .contact-item a:hover,
+            .contact-item a:focus {
+                color: #fff;
+                outline-color: #fff;
+            }
+
+            h1, h2, h3 {
+                color: #fff;
+            }
+
+            .section-text {
+                color: #bbb;
+            }
+
+            footer {
+                background: #000;
+            }
+        }
+
+        /* Optimisation print */
+        @media print {
+            nav, footer {
+                display: none;
+            }
+            
+            .section {
+                display: block !important;
+            }
+            
+            * {
+                color: #000 !important;
+                background: #fff !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu principal</a>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Ny Antsa Rakotomalala</h1>
+                <nav aria-label="Navigation principale">
+                    <ul>
+                        <li><a href="#accueil" aria-current="page">Accueil</a></li>
+                        <li><a href="#parfum">Parfum</a></li>
+                        <li><a href="#produit">Produit</a></li>
+                        <li><a href="#studio">Studio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section id="accueil" class="section active" aria-labelledby="accueil-title">
+            <div class="container">
+                <h2 id="accueil-title">Bienvenue dans mon univers photographique</h2>
+                <div class="intro">
+                    <p>Passionné par l'art de capturer l'essence des objets. Ma spécialité : la photographie de nature morte, l'univers des flacons de parfums et des produits en studio.</p>
+                    <p>Mon travail révèle l'esthétique des objets : formes, textures et jeux de lumière dans des compositions soignées. Je m'inspire de la photographie publicitaire, où chaque détail compte pour susciter une émotion.</p>
+                    <p>Découvrez mon approche personnelle et ma vision créative de la photographie de studio, où l'art de sublimer l'objet prend toute sa dimension.</p>
+                </div>
+
+                <div class="gallery" role="img" aria-label="Galerie photos portfolio">
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_accueil_1.webp" alt="Photographie de nature morte - Composition artistique" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_accueil_2.webp" alt="Photographie de nature morte - Jeux de lumière" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_accueil_3.webp" alt="Photographie de nature morte - Textures et formes" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_accueil_4.webp" alt="Photographie de nature morte - Composition élégante" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="parfum" class="section" aria-labelledby="parfum-title">
+            <div class="container">
+                <h2 id="parfum-title">Parfum</h2>
+                <div class="section-text">
+                    <p>La photographie est pour moi bien plus qu'une simple discipline technique : c'est une manière universelle, sensorielle et visuelle. La nature morte est un terrain d'expression parfait, et les flacons de parfum, avec leurs lignes élégantes et leurs textures raffinées, sont une source infinie d'inspiration.</p>
+                </div>
+                <div class="gallery portrait-gallery" role="img" aria-label="Galerie photos parfum">
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_parfum_1.webp" alt="Flacon de parfum - Élégance et raffinement" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_parfum_2.webp" alt="Flacon de parfum - Lignes épurées" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_parfum_3.webp" alt="Flacon de parfum - Textures raffinées" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_parfum_4.webp" alt="Flacon de parfum - Composition artistique" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_parfum_5.webp" alt="Flacon de parfum - Jeux de lumière" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_parfum_6.webp" alt="Flacon de parfum - Art de la fragrance" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="produit" class="section" aria-labelledby="produit-title">
+            <div class="container">
+                <h2 id="produit-title">Produit</h2>
+                <div class="section-text">
+                    <p>Dans le cadre d'une publicité pour Perrier dont les slogans sont "Le goût unique de Perrier, une effervescence qui sublime vos moments de vie." Mais aussi : "Plongez dans l'univers raffiné de Maison Perrier, où chaque bouteille raconte une histoire d'exception."</p>
+                </div>
+                <div class="gallery" role="img" aria-label="Galerie photos produits">
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_produit_1.webp" alt="Bouteille Perrier - Effervescence et élégance" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_produit_2.webp" alt="Bouteille Perrier - Univers raffiné" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_produit_3.webp" alt="Bouteille Perrier - Histoire d'exception" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="studio" class="section" aria-labelledby="studio-title">
+            <div class="container">
+                <h2 id="studio-title">Studio</h2>
+                <div class="gallery" role="img" aria-label="Galerie photos studio">
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_studio_1.webp" alt="Photographie en studio - Mise en scène professionnelle" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_studio_2.webp" alt="Photographie en studio - Éclairage maîtrisé" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="photos_portfolio/photo_studio_3.webp" alt="Photographie en studio - Composition soignée" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="contact-title">Contact</h2>
+                <div class="contact-grid">
+                    <div class="contact-section">
+                        <h3>Coordonnées</h3>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                            </svg>
+                            <a href="tel:+33780709021" aria-label="Téléphoner à Ny Antsa">+33 (0)7 80 70 90 21</a>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            <a href="mailto:rakotomalalanyantsa4@gmail.com" aria-label="Envoyer un email à Ny Antsa">Envoyer un email</a>
+                        </div>
+                    </div>
+                    <div class="contact-section">
+                        <h3>Réseaux sociaux</h3>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                            <a href="https://www.instagram.com/nyantsa.photos?igsh=MWM1MjUyYWllcnpsOQ==" target="_blank" rel="noopener" aria-label="Voir le profil Instagram de Ny Antsa">Instagram</a>
+                        </div>
+                        <div class="contact-item">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                            </svg>
+                            <a href="https://www.linkedin.com/in/ny-antsa-rakotomalala?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" aria-label="Voir le profil LinkedIn de Ny Antsa">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ny Antsa Rakotomalala - Photographe professionnel</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript minimal et progressif
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.querySelector('nav');
+            const sections = document.querySelectorAll('.section');
+            
+            nav.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A' && e.target.hash) {
+                    e.preventDefault();
+                    
+                    // Masquer toutes les sections
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Retirer aria-current de tous les liens
+                    nav.querySelectorAll('a').forEach(link => {
+                        link.removeAttribute('aria-current');
+                    });
+                    
+                    // Afficher la section demandée
+                    const targetId = e.target.hash.slice(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        e.target.setAttribute('aria-current', 'page');
+                        
+                        // Scroll vers le haut pour mobile
+                        document.querySelector('main').scrollIntoView({ 
+                            behavior: 'smooth' 
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
